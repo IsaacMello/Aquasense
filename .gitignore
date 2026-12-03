@@ -1,0 +1,49 @@
+HELP.md
+target/
+.env
+.env.deploy
+deploy/inmet/*.zip
+deploy/inmet/csv/
+deploy/inmet/out/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+/docs/tcc
+/docs/estudo-tilapia
+/docs/estudo_*.py
+/export
+/deploy
+conectar-vps.ps1
+conectar-vps.bat
+*.lck
+db/init/01-leitura.sql
+_eja_extract.txt
+_fill_eja.py

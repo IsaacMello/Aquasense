@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/shell :: head('Piscicultores')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('piscicultores')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Cadastros</p>
+                <h1>Piscicultores</h1>
+                <p class="muted" style="margin-top:0.35rem">
+                    Produtores, propriedades e tanques vinculados.
+                </p>
+            </div>
+        </header>
+
+        <div class="flash" th:if="${mensagem}" th:text="${mensagem}"></div>
+
+        <div class="page-actions">
+            <a href="/piscicultores/novo" class="btn-primary">Cadastrar piscicultor</a>
+        </div>
+
+        <div class="panel">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Propriedade</th>
+                        <th>Cidade</th>
+                        <th>Contato</th>
+                        <th>Situação</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(piscicultores)}">
+                        <td colspan="6">Nenhum piscicultor cadastrado.</td>
+                    </tr>
+                    <tr th:each="p : ${piscicultores}">
+                        <td>
+                            <strong th:text="${p.nomeCompleto != null ? p.nomeCompleto : p.username}">Nome</strong>
+                            <div class="muted" th:text="'@' + ${p.username}"></div>
+                        </td>
+                        <td th:text="${p.propriedade != null ? p.propriedade : '-'}">-</td>
+                        <td th:text="${p.cidade != null ? p.cidade + (p.estado != null ? '/' + p.estado : '') : '-'}">-</td>
+                        <td>
+                            <div th:text="${p.telefone != null ? p.telefone : '-'}"></div>
+                            <div class="muted" th:text="${p.email}"></div>
+                        </td>
+                        <td>
+                            <span class="badge" th:classappend="${p.ativo} ? ' ok' : ' alerta'"
+                                  th:text="${p.ativo} ? 'Ativo' : 'Inativo'">Ativo</span>
+                        </td>
+                        <td>
+                            <a class="btn-secondary" th:href="@{'/piscicultores/ver/' + ${p.id}}">Ver</a>
+                            <a class="btn-secondary" th:href="@{'/piscicultores/editar/' + ${p.id}}">Editar</a>
+                            <a class="btn-secondary" th:href="@{'/tanques/novo?piscicultorId=' + ${p.id}}">+ Tanque</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Relatórios')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('exportacoes')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Arquivos</p>
+                <h1>Relatórios</h1>
+                <p class="muted" style="margin-top:0.35rem">
+                    Escolha o período e o viveiro, depois baixe o PDF ou a planilha.
+                </p>
+            </div>
+        </header>
+
+        <section class="panel export-panel">
+            <div class="panel-head">
+                <h2>Filtros</h2>
+            </div>
+
+            <div class="filters-row" style="box-shadow:none;padding:0;border:none;background:transparent">
+                <label class="field">
+                    <span>De</span>
+                    <input class="form-control" type="date" id="expDe" th:value="${de}">
+                </label>
+                <label class="field">
+                    <span>Até</span>
+                    <input class="form-control" type="date" id="expAte" th:value="${ate}">
+                </label>
+                <label class="field" style="min-width:220px;flex:1">
+                    <span>Tanque</span>
+                    <select class="form-control" id="expTanque">
+                        <option value="">Todos</option>
+                        <option th:each="t : ${tanques}"
+                                th:value="${t.codigoNo}"
+                                th:attr="data-nome=${t.nome}"
+                                th:text="${t.nome + ' (' + t.codigoNo + ')'}">Tanque</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="export-hint">
+                CSV e Excel trazem até 5.000 leituras mais recentes do período.
+                O PDF resume médias, últimas leituras e o que saiu da faixa.
+            </p>
+
+            <div class="export-actions">
+                <a id="btnPdf" class="btn-primary" href="#">Baixar PDF</a>
+                <a id="btnCsv" class="btn-secondary" href="#">Baixar CSV</a>
+                <a id="btnExcel" class="btn-secondary" href="#">Baixar Excel</a>
+            </div>
+        </section>
+    </main>
+</div>
+<script>
+(() => {
+    const de = document.getElementById("expDe");
+    const ate = document.getElementById("expAte");
+    const tanque = document.getElementById("expTanque");
+    const btnPdf = document.getElementById("btnPdf");
+    const btnCsv = document.getElementById("btnCsv");
+    const btnExcel = document.getElementById("btnExcel");
+
+    function qs() {
+        const p = new URLSearchParams();
+        if (de.value) p.set("de", de.value);
+        if (ate.value) p.set("ate", ate.value);
+        if (tanque.value) {
+            p.set("nodeId", tanque.value);
+            const opt = tanque.selectedOptions[0];
+            if (opt && opt.dataset.nome) p.set("tanque", opt.dataset.nome + " (" + tanque.value + ")");
+        }
+        return p.toString();
+    }
+
+    function sync() {
+        const q = qs();
+        btnPdf.href = "/relatorio/pdf?" + q;
+        btnCsv.href = "/export/csv?" + q;
+        btnExcel.href = "/export/excel?" + q;
+    }
+
+    [de, ate, tanque].forEach((el) => el.addEventListener("change", sync));
+    sync();
+})();
+</script>
+</body>
+</html>

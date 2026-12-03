@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/shell :: head('Viveiros')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('tanques')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Cultivo</p>
+                <h1>Viveiros</h1>
+                <p class="muted" style="margin-top:0.35rem">
+                    Cadastre cada viveiro, o código do sensor e a localização no mapa.
+                </p>
+            </div>
+            <div class="topbar-actions">
+                <a href="/tanques/novo" class="btn-primary">Novo viveiro</a>
+                <a href="/mapa" class="btn-secondary">Ver mapa</a>
+            </div>
+        </header>
+
+        <div class="flash" th:if="${mensagem}" th:text="${mensagem}"></div>
+        <div class="flash" th:if="${erro}" th:text="${erro}"
+             style="border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.12);color:#ffd7d7"></div>
+
+        <section class="tank-cards">
+            <article class="tank-card" th:each="t : ${tanques}" th:style="'--status:' + ${t.statusCor}">
+                <header>
+                    <h2 th:text="${t.nome}">Tanque</h2>
+                    <span class="pill" th:style="'background:' + ${t.statusCor} + '22;border-color:' + ${t.statusCor}"
+                          th:text="${t.statusRotulo}">Status</span>
+                </header>
+                <p class="muted">
+                    <span th:text="'Sensor ' + ${t.codigoNo}">Sensor</span>
+                    <span th:if="${t.especie}" th:text="' · ' + ${t.especie}"></span>
+                </p>
+                <p th:if="${t.cidade}" th:text="${t.cidade + (t.estado != null ? '/' + t.estado : '') + (t.pais != null ? ' · ' + t.pais : '')}"></p>
+                <p class="muted" th:if="${t.piscicultorNome}" th:text="'Piscicultor: ' + ${t.piscicultorNome}"></p>
+                <p th:if="${t.qualidade != null}"
+                   th:text="${'Última qualidade: ' + t.qualidade + '/100'}"></p>
+                <p class="muted"
+                   th:if="${t.status != null and (t.status.name() == 'OFFLINE' or t.status.name() == 'CINZA')}"
+                   th:text="${t.statusDescricao}"></p>
+                <p class="muted" th:unless="${t.latitude != null}">Ainda sem ponto no mapa. Edite e marque a localização.</p>
+                <footer>
+                    <a class="btn-secondary" th:href="@{'/tanques/editar/' + ${t.id}}">Editar</a>
+                    <a class="btn-secondary" th:if="${t.latitude != null}" href="/mapa">Ver no mapa</a>
+                </footer>
+            </article>
+
+            <p th:if="${#lists.isEmpty(tanques)}" class="muted">
+                Nenhum viveiro cadastrado ainda.
+            </p>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Mapa dos viveiros')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('mapa')}"></aside>
+    <main class="main map-main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Localização</p>
+                <h1>Viveiros no mapa</h1>
+                <p class="muted" style="margin-top:0.35rem">
+                    As cores mostram como está a água. Clique no marcador para ver os detalhes.
+                </p>
+            </div>
+        </header>
+
+        <div class="map-toolbar">
+            <div class="map-legend-block">
+                <p class="map-legend-title">Legenda</p>
+                <div class="status-legend">
+                    <span class="pill verde">Boa</span>
+                    <span class="pill amarelo">Atenção</span>
+                    <span class="pill laranja">Alerta</span>
+                    <span class="pill vermelho">Crítico</span>
+                    <span class="pill offline">Offline (+30 min)</span>
+                    <span class="pill sem-dados">Sem dados</span>
+                </div>
+                <p class="muted map-legend-hint">
+                    Offline: sem envio do sensor há mais de 30 minutos. Sem dados: ainda não há leitura.
+                </p>
+            </div>
+            <div class="basemap-switch" role="group" aria-label="Tipo de mapa">
+                <button type="button" class="basemap-btn active" data-basemap="normal" aria-pressed="true">Normal</button>
+                <button type="button" class="basemap-btn" data-basemap="satelite" aria-pressed="false">Satélite</button>
+                <button type="button" class="basemap-btn" data-basemap="dark" aria-pressed="false">Dark</button>
+            </div>
+        </div>
+
+        <div class="map-layout">
+            <div id="mapaTanques" class="mapa-full" role="application" aria-label="Mapa dos viveiros"></div>
+            <aside id="painelTanque" class="panel map-side hidden">
+                <div class="panel-head">
+                    <h2 id="sideNome">Tanque</h2>
+                    <button type="button" class="btn-ghost" id="fecharPainel" style="width:auto">Fechar</button>
+                </div>
+                <div id="sideConteudo" class="side-body"></div>
+            </aside>
+        </div>
+    </main>
+</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/mapa.js"></script>
+</body>
+</html>

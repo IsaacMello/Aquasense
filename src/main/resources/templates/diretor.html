@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/shell :: head('Visão executiva')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('diretor')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Painel</p>
+                <h1>Resumo</h1>
+            </div>
+            <div class="topbar-actions">
+                <div id="liveBadge" class="live-badge online">
+                    <span class="live-dot"></span>
+                    <span>Atualização automática</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="grid exec">
+            <article class="card">
+                <h3>Média temperatura</h3>
+                <p id="media" class="metric-value">--</p>
+            </article>
+            <article class="card">
+                <h3>Total de alertas</h3>
+                <p id="alertas" class="metric-value">--</p>
+            </article>
+            <article class="card">
+                <h3>Qualidade média</h3>
+                <p id="qualidade" class="metric-value">--</p>
+            </article>
+            <article class="card">
+                <h3>Status do sistema</h3>
+                <p id="status" class="metric-value">--</p>
+            </article>
+        </section>
+    </main>
+</div>
+<script src="/js/diretor.js"></script>
+</body>
+</html>

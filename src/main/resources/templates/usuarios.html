@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Usuários')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('usuarios')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Administração</p>
+                <h1>Usuários</h1>
+                <p class="muted" style="margin-top:0.35rem">
+                    Quem administra o AquaSense. Piscicultores ficam em outro menu.
+                </p>
+            </div>
+        </header>
+
+        <div th:if="${mensagem}" class="flash" th:text="${mensagem}"></div>
+        <div th:if="${erro}" class="flash" th:text="${erro}" style="border-color:#f4845f;color:#ffc9b8"></div>
+
+        <div class="page-actions">
+            <a href="/usuarios/novo" class="btn-primary">Novo administrador</a>
+        </div>
+
+        <div class="panel">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Usuário</th>
+                        <th>Perfil</th>
+                        <th>E-mail</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(usuarios)}">
+                        <td colspan="6">Nenhum usuário cadastrado.</td>
+                    </tr>
+                    <tr th:each="u : ${usuarios}">
+                        <td th:text="${u.nomeCompleto != null ? u.nomeCompleto : '-'}">Nome</td>
+                        <td th:text="${u.username}">admin</td>
+                        <td>
+                            <span th:if="${u.role == 'ADMIN'}">Administrador</span>
+                            <span th:unless="${u.role == 'ADMIN'}" th:text="${u.role}">—</span>
+                        </td>
+                        <td th:text="${u.email != null ? u.email : '-'}">email</td>
+                        <td>
+                            <span class="badge" th:classappend="${u.ativo} ? ' ok' : ' alerta'"
+                                  th:text="${u.ativo} ? 'Ativo' : 'Inativo'">Ativo</span>
+                        </td>
+                        <td>
+                            <a class="btn-secondary" th:href="@{'/usuarios/editar/' + ${u.id}}">Editar</a>
+                            <a class="btn-secondary" th:if="${u.ativo}"
+                               th:href="@{'/usuarios/desativar/' + ${u.id}}"
+                               onclick="return confirm('Desativar este usuário?')">Desativar</a>
+                            <a class="btn-secondary" th:href="@{'/usuarios/deletar/' + ${u.id}}"
+                               onclick="return confirm('Excluir permanentemente este usuário?')">Excluir</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

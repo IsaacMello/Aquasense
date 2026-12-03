@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c212c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AquaSense">
+    <meta name="description" content="Plataforma web de monitoramento de piscicultura utilizando elementos de IoT.">
+    <title th:text="${title} + ' · AquaSense'">AquaSense</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+</head>
+
+<aside th:fragment="sidebar(active)" class="sidebar">
+    <a class="brand" href="/home">
+        <img src="/icons/icon.svg" width="36" height="36" alt="">
+        <div>
+            <strong>AquaSense</strong>
+            <span>Monitoramento</span>
+        </div>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+        <p class="nav-label">Menu</p>
+        <a class="nav-item" th:classappend="${active == 'home'} ? ' active'" href="/home">Início</a>
+        <a class="nav-item" th:classappend="${active == 'mapa'} ? ' active'" href="/mapa"
+           sec:authorize="hasAnyRole('ADMIN','PISCICULTOR')">Mapa</a>
+        <a class="nav-item" th:classappend="${active == 'tanques'} ? ' active'" href="/tanques"
+           sec:authorize="hasAnyRole('ADMIN','PISCICULTOR')">Viveiros</a>
+        <a class="nav-item" th:classappend="${active == 'dashboard'} ? ' active'" href="/dashboard"
+           sec:authorize="hasAnyRole('ADMIN','PISCICULTOR')">Tempo real</a>
+        <a class="nav-item" th:classappend="${active == 'alertas'} ? ' active'" href="/alertas"
+           sec:authorize="hasAnyRole('ADMIN','PISCICULTOR')">Alertas</a>
+
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <p class="nav-label">Administração</p>
+            <a class="nav-item" th:classappend="${active == 'piscicultores'} ? ' active'" href="/piscicultores">Piscicultores</a>
+            <a class="nav-item" th:classappend="${active == 'usuarios'} ? ' active'" href="/usuarios">Usuários</a>
+            <a class="nav-item" th:classappend="${active == 'exportacoes'} ? ' active'" href="/exportacoes">Relatórios</a>
+        </th:block>
+
+        <p class="nav-label">Conta</p>
+        <a class="nav-item" th:classappend="${active == 'conta'} ? ' active'" href="/conta">Minha conta</a>
+    </nav>
+
+    <div class="sidebar-foot">
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit" class="btn-logout">Sair</button>
+        </form>
+    </div>
+</aside>
+
+<input th:fragment="csrf" type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>

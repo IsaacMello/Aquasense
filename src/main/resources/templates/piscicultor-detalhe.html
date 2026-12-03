@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Detalhe do piscicultor')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('piscicultores')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Piscicultor</p>
+                <h1 th:text="${piscicultor.nomeCompleto != null ? piscicultor.nomeCompleto : piscicultor.username}">Nome</h1>
+                <p class="muted" th:text="${piscicultor.propriedade}">Propriedade</p>
+            </div>
+            <div class="topbar-actions">
+                <a class="btn-secondary" th:href="@{'/piscicultores/editar/' + ${piscicultor.id}}">Editar</a>
+                <a class="btn-primary" th:href="@{'/tanques/novo?piscicultorId=' + ${piscicultor.id}}">Novo tanque</a>
+            </div>
+        </header>
+
+        <section class="panel-grid">
+            <div class="panel">
+                <div class="panel-head"><h2>Contato e localização</h2></div>
+                <div class="env-grid">
+                    <div class="env-item"><span>E-mail</span><strong th:text="${piscicultor.email != null ? piscicultor.email : '-'}">-</strong></div>
+                    <div class="env-item"><span>Telefone</span><strong th:text="${piscicultor.telefone != null ? piscicultor.telefone : '-'}">-</strong></div>
+                    <div class="env-item"><span>Documento</span><strong th:text="${piscicultor.documento != null ? piscicultor.documento : '-'}">-</strong></div>
+                    <div class="env-item"><span>Cidade</span>
+                        <strong th:text="${piscicultor.cidade != null ? piscicultor.cidade + '/' + piscicultor.estado : '-'}">-</strong>
+                    </div>
+                </div>
+                <p class="muted" style="margin-top:1rem" th:if="${piscicultor.observacoes}"
+                   th:text="${piscicultor.observacoes}"></p>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2>Tanques deste produtor</h2></div>
+                <p th:if="${#lists.isEmpty(tanques)}" class="muted">Nenhum tanque cadastrado.</p>
+                <ul class="soft-list" th:unless="${#lists.isEmpty(tanques)}">
+                    <li th:each="t : ${tanques}">
+                        <a th:href="@{'/tanques/editar/' + ${t.id}}">
+                            <strong th:text="${t.nome}">Tanque</strong>
+                            <span class="muted" th:text="' · sensor ' + ${t.codigoNo}"></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

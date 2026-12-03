@@ -1,0 +1,28 @@
+body {
+    background: #0B1D3A;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #1E5FAF;
+}
+
+th {
+    color: #2D8CFF;
+}
+
+.critico {
+    color: red;
+}
+
+.alerta {
+    color: orange;
+}
