@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Alertas')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('alertas')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Notificações</p>
+                <h1>Alertas</h1>
+                <p class="muted" style="margin-top:0.4rem;max-width:34rem">
+                    Aqui aparecem os avisos dos seus viveiros quando a água sai da faixa ideal.
+                </p>
+            </div>
+        </header>
+
+        <div class="panel">
+            <div class="filters-row" id="filtrosAlertas">
+                <label class="field">
+                    <span>Ano</span>
+                    <select id="filtroAno" class="form-control">
+                        <option value="">Todos</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Mês</span>
+                    <select id="filtroMes" class="form-control">
+                        <option value="">Todos</option>
+                        <option value="1">Janeiro</option>
+                        <option value="2">Fevereiro</option>
+                        <option value="3">Março</option>
+                        <option value="4">Abril</option>
+                        <option value="5">Maio</option>
+                        <option value="6">Junho</option>
+                        <option value="7">Julho</option>
+                        <option value="8">Agosto</option>
+                        <option value="9">Setembro</option>
+                        <option value="10">Outubro</option>
+                        <option value="11">Novembro</option>
+                        <option value="12">Dezembro</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Tipo</span>
+                    <select id="filtroTipo" class="form-control">
+                        <option value="">Todos</option>
+                        <option value="CHUVA">Chuva</option>
+                        <option value="TEMPERATURA">Temperatura</option>
+                        <option value="PH">pH</option>
+                        <option value="TURBIDEZ">Turbidez</option>
+                        <option value="TDS">TDS</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Nível</span>
+                    <select id="filtroNivel" class="form-control">
+                        <option value="">Todos</option>
+                        <option value="ALERTA">Alerta</option>
+                        <option value="CRITICO">Crítico</option>
+                    </select>
+                </label>
+                <div class="field" style="justify-content:flex-end">
+                    <span>&nbsp;</span>
+                    <button type="button" id="btnFiltrar" class="btn-primary">Filtrar</button>
+                </div>
+            </div>
+
+            <p class="muted" id="resumoAlertas" style="margin:0 0 0.85rem">20 por página</p>
+
+            <div class="table-wrap">
+                <table id="tabela">
+                    <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Tipo</th>
+                        <th>Mensagem</th>
+                        <th>Nível</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="pagination-row" id="paginacao">
+                <button type="button" class="btn-secondary" id="btnAnt" disabled>Anterior</button>
+                <span class="muted" id="pagInfo">Página 1</span>
+                <button type="button" class="btn-secondary" id="btnProx" disabled>Próxima</button>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="/js/alertas.js"></script>
+</body>
+</html>

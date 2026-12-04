@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/shell :: head('Monitoramento')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('dashboard')}"></aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Ao vivo</p>
+                <h1>Tempo real</h1>
+                <p class="muted" style="margin-top:0.35rem;max-width:36rem">
+                    Acompanhe temperatura, pH, TDS, turbidez e chuva do viveiro escolhido.
+                </p>
+            </div>
+            <div class="topbar-actions">
+                <label class="field">
+                    <span>Tanque</span>
+                    <select id="tanqueSelect"></select>
+                </label>
+                <div id="liveBadge" class="live-badge offline">
+                    <span class="live-dot"></span>
+                    <span id="liveText">Conectando…</span>
+                </div>
+                <button id="btnSom" type="button" class="btn-secondary" aria-pressed="false">Som de alerta</button>
+            </div>
+        </header>
+
+        <div id="emptyState" class="flash hidden" role="status"></div>
+        <div id="alertaBox" class="alerta-banner hidden" role="alert"></div>
+
+        <div id="liveContent">
+        <section class="metrics" aria-label="Métricas principais">
+            <article class="metric">
+                <header><h2>Temp. água</h2><span class="unit">°C</span></header>
+                <p id="temp" class="metric-value">--</p>
+            </article>
+            <article class="metric">
+                <header><h2>pH</h2></header>
+                <p id="ph" class="metric-value">--</p>
+            </article>
+            <article class="metric">
+                <header><h2>TDS</h2><span class="unit">ppm</span></header>
+                <p id="tds" class="metric-value">--</p>
+            </article>
+            <article class="metric">
+                <header><h2>Turbidez</h2><span class="unit">tu</span></header>
+                <p id="turbidez" class="metric-value">--</p>
+            </article>
+            <article class="metric">
+                <header><h2>Qualidade</h2><span class="unit">/100</span></header>
+                <p id="qualidade" class="metric-value">--</p>
+            </article>
+        </section>
+
+        <section class="panel-grid">
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>Ambiente</h2>
+                    <p id="ultimaAtualizacao" class="muted">Aguardando leitura…</p>
+                </div>
+                <div class="env-grid">
+                    <div class="env-item"><span>Chuva (rn)</span><strong id="chuva">--</strong></div>
+                    <div class="env-item"><span>Status chuva</span><strong id="statusChuva">--</strong></div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2>Análise</h2></div>
+                <div class="env-grid">
+                    <div class="env-item"><span>Média hoje</span><strong id="mediaHoje">--</strong></div>
+                    <div class="env-item"><span>Tendência</span><strong id="tendencia">--</strong></div>
+                    <div class="env-item"><span>Previsão °C</span><strong id="previsao">--</strong></div>
+                    <div class="env-item"><span>Risco</span><strong id="risco">--</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Buscar dados antigos</h2>
+                <p class="muted" id="modoBuscaHint">Deixe em branco para o gráfico ao vivo (últimas leituras)</p>
+            </div>
+            <div class="filters-row" id="buscaHistorico">
+                <label class="field">
+                    <span>De</span>
+                    <input type="datetime-local" id="histDe" class="form-control">
+                </label>
+                <label class="field">
+                    <span>Até</span>
+                    <input type="datetime-local" id="histAte" class="form-control">
+                </label>
+                <div class="field" style="justify-content:flex-end">
+                    <span>&nbsp;</span>
+                    <div class="form-actions" style="margin:0">
+                        <button type="button" id="btnBuscarHist" class="btn-primary">Buscar</button>
+                        <button type="button" id="btnVoltarLive" class="btn-secondary">Ao vivo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2 id="graficoTitulo">TDS — qualidade da água</h2>
+                    <p class="muted" id="graficoHint">Últimas leituras do nó selecionado</p>
+                </div>
+                <label class="field">
+                    <span>Indicador do gráfico</span>
+                    <select id="graficoMetrica">
+                        <option value="tds" selected>TDS — qualidade da água</option>
+                        <option value="temperaturaAgua">Temperatura da água</option>
+                    </select>
+                </label>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="graficoTemp" height="110"></canvas>
+            </div>
+        </section>
+        </div>
+    </main>
+</div>
+
+<audio id="alertSound" preload="auto" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

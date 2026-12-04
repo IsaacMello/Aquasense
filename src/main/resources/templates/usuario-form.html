@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Cadastro de usuário')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('usuarios')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Administração</p>
+                <h1 th:text="${editando} ? 'Editar usuário' : 'Novo usuário'">Usuário</h1>
+                <p class="muted" style="margin-top:0.35rem">
+                    Admin do sistema.
+                </p>
+            </div>
+        </header>
+
+        <div th:if="${erro}" class="flash" th:text="${erro}" style="border-color:#f4845f;color:#ffc9b8"></div>
+
+        <div class="panel form-wide">
+            <form th:action="@{/usuarios}" method="post">
+                <input type="hidden" name="id" th:value="${usuario.id}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Nome completo</span>
+                        <input class="form-control" name="nomeCompleto" th:value="${usuario.nomeCompleto}"
+                               required placeholder="Nome da pessoa">
+                    </label>
+                    <label class="field">
+                        <span>Usuário de acesso</span>
+                        <input class="form-control" name="username" th:value="${usuario.username}"
+                               required placeholder="ex.: maria.admin">
+                    </label>
+                    <label class="field">
+                        <span th:text="${editando} ? 'Nova senha (deixe em branco para manter)' : 'Senha inicial'">Senha</span>
+                        <input class="form-control" type="password" name="novaSenha"
+                               th:required="${!editando}" placeholder="Senha de acesso"
+                               autocomplete="new-password">
+                    </label>
+                    <label class="field">
+                        <span>Perfil</span>
+                        <select class="form-control" name="role" required>
+                            <option value="ADMIN" th:selected="${usuario.role == 'ADMIN'}">Administrador</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>E-mail</span>
+                        <input class="form-control" type="email" name="email" th:value="${usuario.email}"
+                               placeholder="email@exemplo.com">
+                    </label>
+                    <label class="field">
+                        <span>Telefone</span>
+                        <input class="form-control" name="telefone" th:value="${usuario.telefone}"
+                               placeholder="(82) 90000-0000">
+                    </label>
+                    <label class="field">
+                        <span>Situação</span>
+                        <select class="form-control" name="ativo">
+                            <option th:value="true" th:selected="${usuario.ativo}">Ativo (pode entrar)</option>
+                            <option th:value="false" th:selected="${!usuario.ativo}">Inativo</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <a href="/usuarios" class="btn-secondary">Voltar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

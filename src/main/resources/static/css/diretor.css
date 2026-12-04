@@ -1,0 +1,23 @@
+body {
+    background: #0B1D3A;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #123A6D;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.destaque {
+    border: 2px solid #00B8D9;
+}

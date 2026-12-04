@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Cadastro de piscicultor')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('piscicultores')}"></aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Cadastro</p>
+                <h1 th:text="${editando} ? 'Editar piscicultor' : 'Novo piscicultor'">Piscicultor</h1>
+            </div>
+        </header>
+
+        <div th:if="${erro}" class="flash" th:text="${erro}" style="border-color:#f4845f;color:#ffc9b8"></div>
+
+        <div class="panel form-wide">
+            <form th:action="@{/piscicultores}" method="post">
+                <input type="hidden" name="id" th:value="${piscicultor.id}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Nome completo</span>
+                        <input class="form-control" name="nomeCompleto" th:value="${piscicultor.nomeCompleto}" required
+                               placeholder="Nome do piscicultor">
+                    </label>
+                    <label class="field">
+                        <span>Usuário de acesso</span>
+                        <input class="form-control" name="username" th:value="${piscicultor.username}" required
+                               placeholder="ex.: joao.silva">
+                    </label>
+                    <label class="field">
+                        <span th:text="${editando} ? 'Nova senha (deixe em branco para manter)' : 'Senha inicial'">Senha</span>
+                        <input class="form-control" type="password" name="novaSenha"
+                               autocomplete="new-password"
+                               th:placeholder="${editando} ? 'Deixe em branco para manter' : 'Em branco, usa a senha configurada no servidor'">
+                    </label>
+                    <label class="field">
+                        <span>E-mail</span>
+                        <input class="form-control" type="email" name="email" th:value="${piscicultor.email}">
+                    </label>
+                    <label class="field">
+                        <span>Telefone</span>
+                        <input class="form-control" name="telefone" th:value="${piscicultor.telefone}"
+                               placeholder="(82) 90000-0000">
+                    </label>
+                    <label class="field">
+                        <span>Documento (CPF/CNPJ)</span>
+                        <input class="form-control" name="documento" th:value="${piscicultor.documento}">
+                    </label>
+                    <label class="field">
+                        <span>Nome da propriedade</span>
+                        <input class="form-control" name="propriedade" th:value="${piscicultor.propriedade}"
+                               placeholder="Sítio, fazenda, viveiro">
+                    </label>
+                    <label class="field">
+                        <span>Estado</span>
+                        <select class="form-control" name="estado" id="estadoSelect" required
+                                th:attr="data-valor=${piscicultor.estado}">
+                            <option value="">Selecione o estado</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Município</span>
+                        <select class="form-control" name="cidade" id="cidadeSelect" required
+                                th:attr="data-valor=${piscicultor.cidade}">
+                            <option value="">Selecione o estado primeiro</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>País</span>
+                        <input class="form-control" name="pais"
+                               th:value="${piscicultor.pais != null and !#strings.isEmpty(piscicultor.pais) ? piscicultor.pais : 'Brasil'}">
+                    </label>
+                </div>
+
+                <label class="field" style="margin-top:0.85rem">
+                    <span>Observações</span>
+                    <textarea class="form-control" name="observacoes" rows="3"
+                              th:text="${piscicultor.observacoes}"
+                              placeholder="Espécie criada, observações gerais"></textarea>
+                </label>
+
+                <label class="field" style="margin-top:0.85rem;max-width:260px">
+                    <span>Situação</span>
+                    <select class="form-control" name="ativo">
+                        <option th:value="true" th:selected="${piscicultor.ativo}">Ativo (pode entrar no sistema)</option>
+                        <option th:value="false" th:selected="${!piscicultor.ativo}">Inativo</option>
+                    </select>
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Salvar cadastro</button>
+                    <a href="/piscicultores" class="btn-secondary">Voltar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+<script src="/js/brasil-localidades.js"></script>
+</body>
+</html>
