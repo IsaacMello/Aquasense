@@ -5,8 +5,6 @@
         tds: document.getElementById("tds"),
         turbidez: document.getElementById("turbidez"),
         qualidade: document.getElementById("qualidade"),
-        tempAr: document.getElementById("tempAr"),
-        umidade: document.getElementById("umidade"),
         chuva: document.getElementById("chuva"),
         statusChuva: document.getElementById("statusChuva"),
         mediaHoje: document.getElementById("mediaHoje"),
@@ -177,7 +175,7 @@
         leiturasGrafico = [];
         [
             els.temp, els.ph, els.tds, els.turbidez, els.qualidade,
-            els.tempAr, els.umidade, els.chuva, els.statusChuva,
+            els.chuva, els.statusChuva,
             els.mediaHoje, els.tendencia, els.previsao, els.risco
         ].forEach((el) => {
             if (!el) return;
@@ -229,8 +227,6 @@
         els.ph.className = "metric-value " + classePh(d.ph);
         els.tds.textContent = fmt(d.tds, 0);
         els.turbidez.textContent = fmt(d.turbidez);
-        els.tempAr.textContent = fmt(d.temperaturaAr) + " °C";
-        els.umidade.textContent = fmt(d.umidadeAr) + " %";
         els.chuva.textContent = fmt(d.chuva, 0);
         els.statusChuva.textContent = d.chovendo ? "Chovendo" : "Seco";
 

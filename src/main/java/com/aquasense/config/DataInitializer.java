@@ -134,8 +134,8 @@ public class DataInitializer {
                     Leitura l = new Leitura();
                     l.setNodeId(n1.getCodigoNo());
                     l.setTs(base - (wts.length - i) * 60L);
-                    l.setAt(29.0 + i * 0.1);
-                    l.setAh(70.0 + i);
+                    l.setAt(null);
+                    l.setAh(null);
                     l.setWt(wts[i]);
                     l.setPh(7.40 + i * 0.01);
                     l.setTds(400.0 + i * 3);

@@ -3,6 +3,7 @@ package com.aquasense.controller;
 import com.aquasense.model.Usuario;
 import com.aquasense.repository.TanqueRepository;
 import com.aquasense.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,14 +20,17 @@ public class PiscicultorController {
     private final UsuarioRepository usuarioRepository;
     private final TanqueRepository tanqueRepository;
     private final PasswordEncoder encoder;
+    private final String senhaInicial;
 
     public PiscicultorController(
             UsuarioRepository usuarioRepository,
             TanqueRepository tanqueRepository,
-            PasswordEncoder encoder) {
+            PasswordEncoder encoder,
+            @Value("${aquasense.piscicultor.senha-inicial:}") String senhaInicial) {
         this.usuarioRepository = usuarioRepository;
         this.tanqueRepository = tanqueRepository;
         this.encoder = encoder;
+        this.senhaInicial = senhaInicial;
     }
 
     @GetMapping
@@ -87,7 +91,15 @@ public class PiscicultorController {
             }
         } else {
             salvo = new Usuario();
-            String senha = (novaSenha != null && !novaSenha.isBlank()) ? novaSenha : "piscicultor";
+            String configurada = senhaInicial == null ? "" : senhaInicial.trim();
+            String senha = novaSenha != null && !novaSenha.isBlank()
+                    ? novaSenha.trim()
+                    : configurada;
+            if (senha.isBlank()) {
+                redirect.addFlashAttribute("erro",
+                        "Informe a senha inicial. Não há senha configurada no ambiente.");
+                return "redirect:/piscicultores/novo";
+            }
             salvo.setPassword(encoder.encode(senha));
         }
 

@@ -18,4 +18,4 @@ CREATE TABLE IF NOT EXISTS leitura (
 
 -- Exemplo de insert (gateway LoRa):
 -- INSERT INTO leitura (id, ts, at, ah, wt, ph, tds, tu, rn)
--- VALUES ('N1', 1785331440, 29.4, 71.2, 28.1, 7.42, 412, 24.8, 378);
+-- VALUES ('N1', 1785331440, NULL, NULL, 28.1, 7.42, 412, 24.8, 378);

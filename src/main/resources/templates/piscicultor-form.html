@@ -12,6 +12,8 @@
             </div>
         </header>
 
+        <div th:if="${erro}" class="flash" th:text="${erro}" style="border-color:#f4845f;color:#ffc9b8"></div>
+
         <div class="panel form-wide">
             <form th:action="@{/piscicultores}" method="post">
                 <input type="hidden" name="id" th:value="${piscicultor.id}">
@@ -31,7 +33,8 @@
                     <label class="field">
                         <span th:text="${editando} ? 'Nova senha (deixe em branco para manter)' : 'Senha inicial'">Senha</span>
                         <input class="form-control" type="password" name="novaSenha"
-                               th:required="${!editando}" placeholder="Senha de acesso">
+                               autocomplete="new-password"
+                               th:placeholder="${editando} ? 'Deixe em branco para manter' : 'Em branco, usa a senha configurada no servidor'">
                     </label>
                     <label class="field">
                         <span>E-mail</span>
