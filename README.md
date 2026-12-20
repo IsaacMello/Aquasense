@@ -20,7 +20,7 @@ No nó usamos um NodeMCU ESP8266 com um conversor ADS1115 de 16 bits. Nesse conv
 
 No ciclo 4, o receptor LoRa foi outro RA-02 ligado a um segundo NodeMCU ESP8266, perto da rede, e dali a leitura seguia para o banco.
 
-O firmware do nó transmissor (NodeMCU ESP8266 + LoRa 433 MHz) está em `firmware/aquasense_node_lora/aquasense_node_lora.ino`. O código do receptor não está neste repositório. O restante do repositório guarda a aplicação web e o esquema da tabela.
+O firmware do nó está neste repositório em duas pastas. Em `firmware/aquasense_node_wifi/` o ESP8266 envia a leitura direto por Wi-Fi para o MySQL; as credenciais ficam em `config.h`, montado a partir de `config.example.h`. Em `firmware/aquasense_node_lora/` o nó transmite por LoRa em 433 MHz. O código do receptor LoRa não está neste repositório. O restante guarda a aplicação web e o esquema da tabela.
 
 A turbidez que o sistema exibe é uma estimativa em NTU. O firmware lê a tensão no ADS1115 e interpola entre 4,0 V (0 NTU) e 1,0 V (100 NTU), com o resultado limitado ao intervalo de 0 a 300 NTU. Não é a leitura de um turbidímetro calibrado.
 
@@ -110,7 +110,7 @@ src/main/java/com/aquasense
 
 As telas ficam em `src/main/resources/templates` e o JavaScript do painel em `src/main/resources/static/js`.
 
-O firmware do nó transmissor ESP8266 está em `firmware/aquasense_node_lora/aquasense_node_lora.ino`.
+O firmware do nó com envio por Wi-Fi está em `firmware/aquasense_node_wifi/`. O firmware do nó com transmissão LoRa está em `firmware/aquasense_node_lora/`.
 
 ## Limitações
 

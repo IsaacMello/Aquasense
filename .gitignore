@@ -47,3 +47,4 @@ conectar-vps.bat
 db/init/01-leitura.sql
 _eja_extract.txt
 _fill_eja.py
+firmware/**/config.h
