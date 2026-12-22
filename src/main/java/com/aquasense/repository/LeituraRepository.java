@@ -44,6 +44,70 @@ public interface LeituraRepository extends JpaRepository<Leitura, Long> {
             @Param("inicio") long inicio,
             @Param("fim") long fim);
 
+    @Query("""
+            SELECT COUNT(l) FROM Leitura l
+            WHERE l.nodeId = :nodeId AND l.ts >= :inicio AND l.ts <= :fim
+            """)
+    long contarPorNoEPeriodo(
+            @Param("nodeId") String nodeId,
+            @Param("inicio") long inicio,
+            @Param("fim") long fim);
+
+    @Query("""
+            SELECT COUNT(l) FROM Leitura l
+            WHERE l.ts >= :inicio AND l.ts <= :fim
+            """)
+    long contarPorPeriodo(
+            @Param("inicio") long inicio,
+            @Param("fim") long fim);
+
+    /**
+     * Amostra o período no banco: um ponto a cada {@code passo} leituras, mais a última.
+     * Evita materializar o intervalo inteiro na aplicação.
+     */
+    @Query(value = """
+            SELECT l.* FROM leitura l
+            INNER JOIN (
+                SELECT ranked.seq
+                FROM (
+                    SELECT l2.seq AS seq,
+                           ROW_NUMBER() OVER (ORDER BY l2.ts ASC, l2.seq ASC) AS rn
+                    FROM leitura l2
+                    WHERE l2.id = :nodeId AND l2.ts >= :inicio AND l2.ts <= :fim
+                ) ranked
+                WHERE MOD(ranked.rn - 1, :passo) = 0
+                   OR ranked.rn = :total
+            ) amostra ON l.seq = amostra.seq
+            ORDER BY l.ts ASC, l.seq ASC
+            """, nativeQuery = true)
+    List<Leitura> findAmostraPeriodoPorNo(
+            @Param("nodeId") String nodeId,
+            @Param("inicio") long inicio,
+            @Param("fim") long fim,
+            @Param("passo") int passo,
+            @Param("total") long total);
+
+    @Query(value = """
+            SELECT l.* FROM leitura l
+            INNER JOIN (
+                SELECT ranked.seq
+                FROM (
+                    SELECT l2.seq AS seq,
+                           ROW_NUMBER() OVER (ORDER BY l2.ts ASC, l2.seq ASC) AS rn
+                    FROM leitura l2
+                    WHERE l2.ts >= :inicio AND l2.ts <= :fim
+                ) ranked
+                WHERE MOD(ranked.rn - 1, :passo) = 0
+                   OR ranked.rn = :total
+            ) amostra ON l.seq = amostra.seq
+            ORDER BY l.ts ASC, l.seq ASC
+            """, nativeQuery = true)
+    List<Leitura> findAmostraPeriodo(
+            @Param("inicio") long inicio,
+            @Param("fim") long fim,
+            @Param("passo") int passo,
+            @Param("total") long total);
+
     @Query(value = """
             SELECT * FROM leitura l
             WHERE l.ts >= :inicio AND l.ts <= :fim
