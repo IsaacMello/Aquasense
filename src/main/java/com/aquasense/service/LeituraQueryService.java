@@ -9,7 +9,10 @@ import com.aquasense.repository.TanqueRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -17,6 +20,8 @@ import java.util.Optional;
  */
 @Service
 public class LeituraQueryService {
+
+    static final int MAX_PONTOS_HISTORICO = 1500;
 
     private final LeituraRepository leituraRepository;
     private final TanqueRepository tanqueRepository;
@@ -53,22 +58,27 @@ public class LeituraQueryService {
     public List<LeituraResponseDTO> historicoPeriodo(String nodeId, long inicioTs, long fimTs) {
         long ini = Math.min(inicioTs, fimTs);
         long fim = Math.max(inicioTs, fimTs);
-        List<Leitura> lista = (nodeId != null && !nodeId.isBlank())
-                ? leituraRepository.findByNodeIdAndTsBetweenOrderByTsAsc(nodeId, ini, fim)
-                : leituraRepository.findByTsBetweenOrderByTsAsc(ini, fim);
-        // Limita pontos no gráfico para não travar o navegador
-        if (lista.size() > 1500) {
-            int step = (int) Math.ceil(lista.size() / 1500.0);
-            List<Leitura> amostrada = new java.util.ArrayList<>();
-            for (int i = 0; i < lista.size(); i += step) {
-                amostrada.add(lista.get(i));
-            }
-            if (!amostrada.isEmpty() && amostrada.get(amostrada.size() - 1) != lista.get(lista.size() - 1)) {
-                amostrada.add(lista.get(lista.size() - 1));
-            }
-            lista = amostrada;
+        boolean porNo = nodeId != null && !nodeId.isBlank();
+        long total = porNo
+                ? leituraRepository.contarPorNoEPeriodo(nodeId, ini, fim)
+                : leituraRepository.contarPorPeriodo(ini, fim);
+        if (total == 0) {
+            return List.of();
         }
-        return lista.stream().map(this::toResponse).toList();
+
+        List<Leitura> lista;
+        if (total <= MAX_PONTOS_HISTORICO) {
+            lista = porNo
+                    ? leituraRepository.findByNodeIdAndTsBetweenOrderByTsAsc(nodeId, ini, fim)
+                    : leituraRepository.findByTsBetweenOrderByTsAsc(ini, fim);
+        } else {
+            // Amostra no banco para o gráfico (~1500 pontos) sem carregar o período inteiro.
+            int passo = (int) Math.ceil(total / (double) MAX_PONTOS_HISTORICO);
+            lista = porNo
+                    ? leituraRepository.findAmostraPeriodoPorNo(nodeId, ini, fim, passo, total)
+                    : leituraRepository.findAmostraPeriodo(ini, fim, passo, total);
+        }
+        return mapearComTanque(lista);
     }
 
     public Double mediaHoje(String nodeId) {
@@ -107,6 +117,23 @@ public class LeituraQueryService {
             return null;
         }
         return tanqueRepository.findByCodigoNo(nodeId.trim()).orElse(null);
+    }
+
+    /**
+     * Resolve o tanque uma vez por nó distinto, em vez de uma consulta por leitura.
+     */
+    private List<LeituraResponseDTO> mapearComTanque(List<Leitura> lista) {
+        Map<String, Tanque> tanquesPorNo = new HashMap<>();
+        List<LeituraResponseDTO> resposta = new ArrayList<>(lista.size());
+        for (Leitura leitura : lista) {
+            String chave = leitura.getNodeId() == null ? "" : leitura.getNodeId().trim();
+            Tanque tanque = tanquesPorNo.computeIfAbsent(
+                    chave,
+                    codigo -> resolverTanque(codigo.isEmpty() ? null : codigo));
+            resposta.add(LeituraResponseDTO.from(
+                    leitura, tanque, qualidadeService.calcularScore(leitura)));
+        }
+        return resposta;
     }
 
     public Optional<String> nodeIdPorTanqueId(Long tanqueId) {
